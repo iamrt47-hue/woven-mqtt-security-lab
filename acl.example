@@ -1,0 +1,12 @@
+# Central Brains can read sensors and publish commands / 中央制御は全権限
+user brains_ctrl
+topic read woven/district1/crosswalk/sensor
+topic write woven/district1/shuttle01/command
+
+# Crosswalk camera can ONLY publish sensor data / センサーは送信のみ
+user crosswalk_cam
+topic write woven/district1/crosswalk/sensor
+
+# Shuttle can ONLY read its own commands / シャトルは受信のみ
+user shuttle01
+topic read woven/district1/shuttle01/command
